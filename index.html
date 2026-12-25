@@ -9,11 +9,10 @@
 <body>
   <div class="toast" id="toast"></div>
 
-  <div style="max-width:680px;margin:6px auto;text-align:center;color:#8a94b0;font:11px Arial,sans-serif;padding:4px 12px;">Demo interface only — not affiliated with Trust Wallet. Balances and transactions are simulated.</div>
   <div class="wallet-shell">
     <div class="topbar">
       <div class="profile-row">
-        <div class="avatar" onclick="openOverlay('connectOverlay')">KA</div>
+        <div class="avatar" id="walletProfileTap" role="button" aria-label="Wallet profile">KA</div>
         <div>
           <div style="font-size:14px;font-weight:700;">Main Wallet</div>
           <div class="muted" id="connStatusText">Not connected</div>
@@ -26,6 +25,8 @@
     </div>
 
     <div class="content" id="mainContent"></div>
+
+    <div class="demo-disclaimer">Demo interface only — not affiliated with Trust Wallet. Balances and transactions are simulated.</div>
 
     <div class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="setTab('home')">Home</button>
