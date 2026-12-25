@@ -27,12 +27,8 @@
       min-height: 100vh;
       min-height: 100dvh;
       width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 8px;
+      display: block;
+      padding: 0;
       overflow-x: hidden;
     }
 
@@ -41,11 +37,13 @@
     }
 
     .wallet-shell {
-      width: min(100%, 430px);
+      width: 100%;
       max-width: 430px;
-      height: min(820px, calc(100dvh - 70px));
+      height: 100vh;
+      height: 100dvh;
       min-height: 520px;
-      max-height: calc(100dvh - 70px);
+      max-height: 100dvh;
+      margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 32px;
@@ -291,6 +289,22 @@
       border-color: var(--primary);
     }
 
+
+    .demo-disclaimer {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 58px;
+      z-index: 2;
+      padding: 5px 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 9px;
+      line-height: 1.25;
+      background: rgba(12, 14, 22, 0.94);
+      border-radius: 8px;
+      pointer-events: none;
+    }
     .bottom-nav {
       position: absolute;
       bottom: 0;
