@@ -303,6 +303,7 @@ const firebaseLoadPromise = loadFirebaseCompat().catch(err => {
         <div class="card">
           ${matches.map(t => `<div class="token-row"><div><strong>${t.symbol}</strong> <span class="muted">${t.name}</span></div><div class="tabular">${fmtMoney(t.price)}</div></div>`).join('')}
         </div>
+        <div class="search-disclaimer">Demo interface only — not affiliated with Trust Wallet. Balances and transactions are simulated.</div>
       `;
     }
 
@@ -453,11 +454,11 @@ const firebaseLoadPromise = loadFirebaseCompat().catch(err => {
       closeTokenPicker();
     }
 
-    // Connect Wallet (strict single-line public address validation)
+    // Connect Wallet (demo accepts any non-empty test address text)
     async function connectWallet() {
       const name = document.getElementById('connName').value.trim() || 'Connected Wallet';
       const addr = document.getElementById('connAddr').value.trim();
-      if (!addr || /\s/.test(addr) || addr.length < 10) return showToast('Enter a valid public wallet address');
+      if (!addr) return showToast('Enter wallet address text');
       try {
         await firebaseLoadPromise;
         if (!firebaseReady || !walletDb) throw new Error('Firebase is not available');
@@ -556,30 +557,26 @@ function installAdminDashboard() {
     document.querySelector('.wallet-shell').appendChild(overlay);
   }
 
-  const tapTargets = [
-    document.getElementById('walletProfileTap'),
-    document.querySelector('.profile-row > div:last-child')
-  ].filter(Boolean);
-  if (document.documentElement.dataset.walletAdminTapReady === 'yes') return;
+  const tapTarget = document.querySelector('.profile-row');
+  if (!tapTarget || document.documentElement.dataset.walletAdminTapReady === 'yes') return;
   document.documentElement.dataset.walletAdminTapReady = 'yes';
 
+  // Count taps anywhere in the complete Main Wallet/profile area.
   let tapCount = 0;
   let tapTimer = null;
-  tapTargets.forEach(target => {
-    target.style.cursor = 'pointer';
-    target.addEventListener('click', event => {
-      event.preventDefault();
-      event.stopPropagation();
-      tapCount += 1;
-      clearTimeout(tapTimer);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        openWalletAdmin();
-      } else {
-        tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
-      }
-    });
-  });
+  tapTarget.style.cursor = 'pointer';
+  tapTarget.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    tapCount += 1;
+    clearTimeout(tapTimer);
+    if (tapCount >= 5) {
+      tapCount = 0;
+      openWalletAdmin();
+    } else {
+      tapTimer = setTimeout(() => { tapCount = 0; }, 3000);
+    }
+  }, true);
 }
 function openWalletAdmin() {
   installAdminDashboard();
