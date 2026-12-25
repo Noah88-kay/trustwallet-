@@ -558,17 +558,31 @@ function installAdminDashboard() {
 
   if (document.documentElement.dataset.walletAdminTapReady === 'yes') return;
   document.documentElement.dataset.walletAdminTapReady = 'yes';
+
   let tapCount = 0;
   let tapTimer = null;
-  const heading = Array.from(document.querySelectorAll('body *')).find(el => el.children.length === 0 && el.textContent.trim() === 'Main Wallet')
-    || Array.from(document.querySelectorAll('body *')).find(el => el.textContent.trim() === 'Main Wallet');
-  if (!heading) { console.warn('Could not find Main Wallet heading.'); return; }
-  heading.style.cursor = 'pointer';
-  heading.addEventListener('click', () => {
+  const tapTarget = document.querySelector('.profile-row') ||
+    document.querySelector('.topbar');
+
+  if (!tapTarget) {
+    console.warn('Could not find wallet profile area for hidden admin access.');
+    return;
+  }
+
+  tapTarget.style.cursor = 'pointer';
+  tapTarget.addEventListener('click', (event) => {
+    // Ignore clicks on buttons inside the profile area, if any.
+    if (event.target.closest('button')) return;
     tapCount += 1;
     clearTimeout(tapTimer);
-    if (tapCount >= 5) { tapCount = 0; openWalletAdmin(); }
-    else tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
+
+    if (tapCount >= 5) {
+      tapCount = 0;
+      openWalletAdmin();
+      return;
+    }
+
+    tapTimer = setTimeout(() => { tapCount = 0; }, 3000);
   });
 }
 
