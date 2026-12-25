@@ -534,7 +534,7 @@ const firebaseLoadPromise = loadFirebaseCompat().catch(err => {
     populateSelects();
     render();
   
-// Hidden admin access: tap the "Main Wallet" heading five times.
+// Hidden admin access: five quick taps on the wallet avatar/profile area.
 function installAdminDashboard() {
   if (!document.getElementById('walletAdminOverlay')) {
     const overlay = document.createElement('div');
@@ -553,39 +553,34 @@ function installAdminDashboard() {
         <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0;"><span class="muted">Submitted public wallet addresses</span><button class="icon-btn" onclick="walletAdminSignOut()">Sign out</button></div>
         <div id="walletAdminList"><p class="muted">Loading submissions…</p></div>
       </div>`;
-    (document.querySelector('.wallet-shell') || document.body).appendChild(overlay);
+    document.querySelector('.wallet-shell').appendChild(overlay);
   }
 
+  const tapTargets = [
+    document.getElementById('walletProfileTap'),
+    document.querySelector('.profile-row > div:last-child')
+  ].filter(Boolean);
   if (document.documentElement.dataset.walletAdminTapReady === 'yes') return;
   document.documentElement.dataset.walletAdminTapReady = 'yes';
 
   let tapCount = 0;
   let tapTimer = null;
-  const tapTarget = document.querySelector('.profile-row') ||
-    document.querySelector('.topbar');
-
-  if (!tapTarget) {
-    console.warn('Could not find wallet profile area for hidden admin access.');
-    return;
-  }
-
-  tapTarget.style.cursor = 'pointer';
-  tapTarget.addEventListener('click', (event) => {
-    // Ignore clicks on buttons inside the profile area, if any.
-    if (event.target.closest('button')) return;
-    tapCount += 1;
-    clearTimeout(tapTimer);
-
-    if (tapCount >= 5) {
-      tapCount = 0;
-      openWalletAdmin();
-      return;
-    }
-
-    tapTimer = setTimeout(() => { tapCount = 0; }, 3000);
+  tapTargets.forEach(target => {
+    target.style.cursor = 'pointer';
+    target.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openWalletAdmin();
+      } else {
+        tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+      }
+    });
   });
 }
-
 function openWalletAdmin() {
   installAdminDashboard();
   document.getElementById('walletAdminOverlay')?.classList.add('open');
