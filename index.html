@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Trust Wallet</title>
-  
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="toast" id="toast"></div>
 
+  <div style="max-width:680px;margin:6px auto;text-align:center;color:#8a94b0;font:11px Arial,sans-serif;padding:4px 12px;">Demo interface only — not affiliated with Trust Wallet. Balances and transactions are simulated.</div>
   <div class="wallet-shell">
     <div class="topbar">
       <div class="profile-row">
@@ -22,7 +22,6 @@
       <div style="display:flex;gap:6px;">
         <button class="icon-btn" onclick="openOverlay('qrOverlay')">QR</button>
         <button class="icon-btn" onclick="openOverlay('historyOverlay')">History</button>
-        <button class="icon-btn" onclick="openAdminPanel()">Admin</button>
       </div>
     </div>
 
@@ -157,7 +156,7 @@
         <span></span>
       </div>
       <div class="notice">
-        Demo interface only; not affiliated with Trust Wallet. Only a public wallet address is saved. Never enter recovery phrases or private keys.
+        Only enter a public wallet address. Never enter recovery phrases or private keys.
       </div>
       <label class="muted">Wallet Name</label>
       <input class="input" id="connName" placeholder="e.g. Hardware Vault" />
@@ -165,29 +164,6 @@
       <input class="input" id="connAddr" placeholder="0x..." />
       <button class="btn teal" onclick="connectWallet()">Connect Wallet</button>
       <button class="btn secondary" style="margin-top:8px;" onclick="disconnectWallet()">Disconnect</button>
-    </div>
-
-    <!-- Private Admin Panel -->
-    <div class="overlay" id="adminOverlay">
-      <div class="overlay-head">
-        <button class="icon-btn" onclick="closeAdminPanel()">← Back</button>
-        <h3>Admin</h3>
-        <button class="icon-btn" id="adminSignOutBtn" onclick="adminLogout()" style="display:none;">Sign out</button>
-      </div>
-      <div id="adminLoginPanel">
-        <div class="notice">Private administrator access only. Sign in using the email and password created in Firebase Authentication.</div>
-        <label class="muted" for="adminEmail">Admin email</label>
-        <input class="input" id="adminEmail" type="email" autocomplete="username" placeholder="Your admin email" />
-        <label class="muted" for="adminPassword">Password</label>
-        <input class="input" id="adminPassword" type="password" autocomplete="current-password" placeholder="Your admin password" />
-        <button class="btn" onclick="adminLogin()">Sign in</button>
-        <div class="muted" id="adminLoginMessage" style="margin-top:10px;"></div>
-      </div>
-      <div id="adminRecordsPanel" style="display:none;">
-        <div class="section-title">Submitted public wallet addresses</div>
-        <div class="muted" id="adminRecordsMessage" style="margin-bottom:10px;">Loading records…</div>
-        <div id="adminRecordsList"></div>
-      </div>
     </div>
 
     <!-- History Overlay -->
@@ -227,6 +203,7 @@
       </div>
     </div>
   </div>
+
   <script src="script.js"></script>
 </body>
 </html>
